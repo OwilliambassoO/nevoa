@@ -25,6 +25,10 @@ test('toda build usa perks, focos e assassinos que existem', () => {
   }
 });
 
+test('todo perk embutido tem personagem', () => {
+  for (const [id, p] of Object.entries(perks)) assert.ok(p.personagem && p.personagem !== '?', id);
+});
+
 test('nenhuma imagem além do ícone do próprio app', () => {
   const achadas = [];
   (function andar(dir) {

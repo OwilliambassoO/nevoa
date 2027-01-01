@@ -24,7 +24,7 @@ window.DBD.builds.push(
     dificuldade: 2,
     quandoUsar: 'Mapas fechados e com muitos armários (Hawkins, Laboratório, Midwich) e contra assassinos que dependem de som.',
     alternativas: ['S48P02', 'S46P03'],
-    revisadoEm: '10.3.0',
+    revisadoEm: '10.3.2',
   },
   {
     id: 'x-enfermaria', papel: 'sobrevivente', tipo: 'exotica', foco: 'cura',
@@ -37,7 +37,7 @@ window.DBD.builds.push(
     dificuldade: 1,
     quandoUsar: 'Solo queue contra assassinos de desgaste (Praga, Legião, Palhaço) que deixam todos feridos.',
     alternativas: ['S46P01', 'S33P01'],
-    revisadoEm: '10.3.0',
+    revisadoEm: '10.3.2',
   },
   {
     id: 'x-bencaos', papel: 'sobrevivente', tipo: 'exotica', foco: 'totens',
@@ -50,7 +50,7 @@ window.DBD.builds.push(
     dificuldade: 2,
     quandoUsar: 'Grupos com comunicação ou mapas pequenos, onde vários geradores ficam no alcance do mesmo totem.',
     alternativas: ['S29P03', 'S28P03'],
-    revisadoEm: '10.3.0',
+    revisadoEm: '10.3.2',
   },
   {
     id: 'x-cacafeiticos', papel: 'sobrevivente', tipo: 'exotica', foco: 'totens',
@@ -63,7 +63,7 @@ window.DBD.builds.push(
     dificuldade: 1,
     quandoUsar: 'Quando você suspeita de Feitiços (Arruinar, Devorar Esperança, Canção de Ninar) ou joga contra o Ghoul ou o Matador.',
     alternativas: ['Calm_Spirit', 'S28P01'],
-    revisadoEm: '10.3.0',
+    revisadoEm: '10.3.2',
   },
   {
     id: 'x-saqueador', papel: 'sobrevivente', tipo: 'exotica', foco: 'itens',
@@ -76,7 +76,7 @@ window.DBD.builds.push(
     dificuldade: 2,
     quandoUsar: 'Mapas grandes com muitos baús e contra assassinos que não patrulham geradores de longe.',
     alternativas: ['Streetwise', 'Pharmacy'],
-    revisadoEm: '10.3.0',
+    revisadoEm: '10.3.2',
   },
   {
     id: 'x-lanterna', papel: 'sobrevivente', tipo: 'exotica', foco: 'itens',
@@ -89,7 +89,7 @@ window.DBD.builds.push(
     dificuldade: 3,
     quandoUsar: 'Contra assassinos que dependem de auras ou que pegam sobreviventes no chão perto de paredes.',
     alternativas: ['S55P03', 'S44P02'],
-    revisadoEm: '10.3.0',
+    revisadoEm: '10.3.2',
   },
   {
     id: 'x-atordoar', papel: 'sobrevivente', tipo: 'exotica', foco: 'atordoar',
@@ -102,7 +102,7 @@ window.DBD.builds.push(
     dificuldade: 3,
     quandoUsar: 'Mapas com muitas barricadas e contra assassinos de corpo a corpo (Caçador, Espectro, Pesadelo).',
     alternativas: ['S44P02', 'AnyMeansNecessary'],
-    revisadoEm: '10.3.0',
+    revisadoEm: '10.3.2',
   },
   {
     id: 'x-armadilhas', papel: 'sobrevivente', tipo: 'exotica', foco: 'armadilhas',
@@ -115,7 +115,7 @@ window.DBD.builds.push(
     dificuldade: 2,
     quandoUsar: 'Contra assassinos que chutam muitos geradores (builds de atraso) e em loops com janela + barricada.',
     alternativas: ['S32P01', 'S47P01'],
-    revisadoEm: '10.3.0',
+    revisadoEm: '10.3.2',
   },
   {
     id: 'x-silencioso', papel: 'sobrevivente', tipo: 'exotica', foco: 'furtividade',
@@ -128,7 +128,7 @@ window.DBD.builds.push(
     dificuldade: 2,
     quandoUsar: 'Mapas com muita vegetação e muros (Rotten Fields, Yamaoka) e contra assassinos que precisam de linha de visão.',
     alternativas: ['S49P03', 'S30P01'],
-    revisadoEm: '10.3.0',
+    revisadoEm: '10.3.2',
   },
   {
     id: 'x-rastejador', papel: 'sobrevivente', tipo: 'exotica', foco: 'segundachance',
@@ -141,7 +141,7 @@ window.DBD.builds.push(
     dificuldade: 3,
     quandoUsar: 'Para se divertir, ou contra assassinos que deixam vários no chão (o famoso "slugging").',
     alternativas: ['S38P03', 'S48P01'],
-    revisadoEm: '10.3.0',
+    revisadoEm: '10.3.2',
   },
   {
     id: 'x-bardo', papel: 'sobrevivente', tipo: 'exotica', foco: 'geradores',
@@ -154,7 +154,7 @@ window.DBD.builds.push(
     dificuldade: 2,
     quandoUsar: 'Grupo com amigos que reparam juntos.',
     alternativas: ['S35P02', 'This_Is_Not_Happening'],
-    revisadoEm: '10.3.0',
+    revisadoEm: '10.3.2',
   },
   {
     id: 'x-fimdejogo', papel: 'sobrevivente', tipo: 'exotica', foco: 'fimdejogo',
@@ -167,7 +167,7 @@ window.DBD.builds.push(
     dificuldade: 1,
     quandoUsar: 'Quando seu time costuma chegar ao fim e perder gente no portão.',
     alternativas: ['SoleSurvivor', 'S38P03'],
-    revisadoEm: '10.3.0',
+    revisadoEm: '10.3.2',
   },
   {
     id: 'x-ultimo', papel: 'sobrevivente', tipo: 'exotica', foco: 'fimdejogo',
@@ -180,7 +180,7 @@ window.DBD.builds.push(
     dificuldade: 1,
     quandoUsar: 'Solo queue em que o time costuma morrer, e para cumprir conquistas de escotilha.',
     alternativas: ['Lightweight', 'Urban_Evasion'],
-    revisadoEm: '10.3.0',
+    revisadoEm: '10.3.2',
   },
   {
     id: 'x-porao', papel: 'sobrevivente', tipo: 'exotica', foco: 'porao',
@@ -193,7 +193,7 @@ window.DBD.builds.push(
     dificuldade: 3,
     quandoUsar: 'Grupo com amigos que topam fazer a Invocação junto; mapas com porão central.',
     alternativas: ['Slippery_Meat', 'S45P03'],
-    revisadoEm: '10.3.0',
+    revisadoEm: '10.3.2',
   },
   {
     id: 'x-escudo', papel: 'sobrevivente', tipo: 'exotica', foco: 'protecao',
@@ -206,7 +206,7 @@ window.DBD.builds.push(
     dificuldade: 3,
     quandoUsar: 'Com amigos, protegendo o "puxador" do time ou quem está sendo caçado.',
     alternativas: ['Breakout', 'S48P03'],
-    revisadoEm: '10.3.0',
+    revisadoEm: '10.3.2',
   },
 
   {
@@ -220,7 +220,7 @@ window.DBD.builds.push(
     dificuldade: 2,
     quandoUsar: 'Solo queue, quando o time não costuma curar você.',
     alternativas: ['S45P02', 'Solidarity'],
-    revisadoEm: '10.3.0',
+    revisadoEm: '10.3.2',
   },
   {
     id: 'x-olhos', papel: 'sobrevivente', tipo: 'exotica', foco: 'informacao',
@@ -233,7 +233,7 @@ window.DBD.builds.push(
     dificuldade: 1,
     quandoUsar: 'Contra assassinos furtivos que não ficam Indetectáveis por muito tempo, ou quando você quer treinar a leitura do assassino.',
     alternativas: ['S31P01', 'Alert'],
-    revisadoEm: '10.3.0',
+    revisadoEm: '10.3.2',
   },
   {
     id: 'x-mecanico', papel: 'sobrevivente', tipo: 'exotica', foco: 'geradores',
@@ -246,7 +246,7 @@ window.DBD.builds.push(
     dificuldade: 3,
     quandoUsar: 'Contra assassinos de regressão (Chamado do Mar, Pico de Tensão, Erupção).',
     alternativas: ['S40P03', 'Visionary'],
-    revisadoEm: '10.3.0',
+    revisadoEm: '10.3.2',
   },
   {
     id: 'x-isca', papel: 'sobrevivente', tipo: 'exotica', foco: 'resgate',
@@ -259,7 +259,7 @@ window.DBD.builds.push(
     dificuldade: 3,
     quandoUsar: 'Quando você é quem resgata e o assassino costuma "tunelar" quem sai do gancho.',
     alternativas: ['Breakdown', 'Saboteur'],
-    revisadoEm: '10.3.0',
+    revisadoEm: '10.3.2',
   },
   {
     id: 'x-socorrista', papel: 'sobrevivente', tipo: 'exotica', foco: 'cura',
@@ -272,7 +272,7 @@ window.DBD.builds.push(
     dificuldade: 1,
     quandoUsar: 'Contra assassinos que deixam vários no chão (Gêmeos, Nêmesis, builds de Pico de Tensão).',
     alternativas: ['S29P03', 'Autodidact'],
-    revisadoEm: '10.3.0',
+    revisadoEm: '10.3.2',
   },
   {
     id: 'x-quedalivre', papel: 'sobrevivente', tipo: 'exotica', foco: 'perseguicao',
@@ -285,7 +285,7 @@ window.DBD.builds.push(
     dificuldade: 2,
     quandoUsar: 'Mapas com prédios de 2 andares (Mansão Lery, Shelter Woods, Haddonfield, Dvarka).',
     alternativas: ['Lightweight', 'S43P01'],
-    revisadoEm: '10.3.0',
+    revisadoEm: '10.3.2',
   },
   // ───────────────────────── ASSASSINOS ─────────────────────────
   {
@@ -300,7 +300,7 @@ window.DBD.builds.push(
     quandoUsar: 'Mapas com muitos lugares para esconder totens e contra times de solo queue.',
     assassinos: ['hag', 'spirit', 'pig', 'huntress'],
     alternativas: ['HexUndying', 'K39P01'],
-    revisadoEm: '10.3.0',
+    revisadoEm: '10.3.2',
   },
   {
     id: 'x-k-tormento', papel: 'assassino', tipo: 'exotica', foco: 'tormento',
@@ -314,7 +314,7 @@ window.DBD.builds.push(
     quandoUsar: 'Assassinos que derrubam rápido e voltam ao gancho logo (Espectro, Caçadora, Nêmesis).',
     assassinos: ['wraith', 'huntress', 'nemesis', 'hillbilly'],
     alternativas: ['Monstrous_Shrine', 'K26P02'],
-    revisadoEm: '10.3.0',
+    revisadoEm: '10.3.2',
   },
   {
     id: 'x-k-obsessao', papel: 'assassino', tipo: 'exotica', foco: 'obsessao',
@@ -328,7 +328,7 @@ window.DBD.builds.push(
     quandoUsar: 'Assassinos que se beneficiam de Pressa e Indetectável (Ghost Face, Espectro, Pesadelo).',
     assassinos: ['ghostface', 'wraith', 'nightmare', 'shape'],
     alternativas: ['K44P01', 'K31P01'],
-    revisadoEm: '10.3.0',
+    revisadoEm: '10.3.2',
   },
   {
     id: 'x-k-armarios', papel: 'assassino', tipo: 'exotica', foco: 'armarios',
@@ -342,7 +342,7 @@ window.DBD.builds.push(
     quandoUsar: 'Mapas fechados com muitos armários e contra times furtivos.',
     assassinos: ['xenomorph', 'dredge', 'huntress', 'legion'],
     alternativas: ['K40P02', 'Spies_From_The_Shadows'],
-    revisadoEm: '10.3.0',
+    revisadoEm: '10.3.2',
   },
   {
     id: 'x-k-porao', papel: 'assassino', tipo: 'exotica', foco: 'porao',
@@ -356,7 +356,7 @@ window.DBD.builds.push(
     quandoUsar: 'Mapas com porão central (Fazenda, Residência Thompson) e assassinos rápidos ao carregar.',
     assassinos: ['hillbilly', 'cannibal', 'demogorgon', 'knight'],
     alternativas: ['Insidious', 'MadGrit'],
-    revisadoEm: '10.3.0',
+    revisadoEm: '10.3.2',
   },
   {
     id: 'x-k-semcura', papel: 'assassino', tipo: 'exotica', foco: 'desgaste',
@@ -370,7 +370,7 @@ window.DBD.builds.push(
     quandoUsar: 'Assassinos que ferem várias vezes (Legião, Praga, Palhaço, Nêmesis).',
     assassinos: ['legion', 'plague', 'clown', 'nemesis'],
     alternativas: ['Coulrophobia', 'BloodEcho'],
-    revisadoEm: '10.3.0',
+    revisadoEm: '10.3.2',
   },
   {
     id: 'x-k-saida', papel: 'assassino', tipo: 'exotica', foco: 'fimdejogo',
@@ -384,7 +384,7 @@ window.DBD.builds.push(
     quandoUsar: 'Quando você costuma perder partidas nos portões; assassinos que enganchem todos cedo.',
     assassinos: ['shape', 'nightmare', 'pig', 'slasher'],
     alternativas: ['K40P03', 'BloodWarden'],
-    revisadoEm: '10.3.0',
+    revisadoEm: '10.3.2',
   },
   {
     id: 'x-k-comprometido', papel: 'assassino', tipo: 'exotica', foco: 'slowdown',
@@ -398,7 +398,7 @@ window.DBD.builds.push(
     quandoUsar: 'Assassinos de mobilidade (Flagelo, Enfermeira, Demogorgon) que alcançam qualquer gerador.',
     assassinos: ['blight', 'nurse', 'demogorgon', 'dredge'],
     alternativas: ['TrailofTorment', 'K44P03'],
-    revisadoEm: '10.3.0',
+    revisadoEm: '10.3.2',
   },
   {
     id: 'x-k-janelas', papel: 'assassino', tipo: 'exotica', foco: 'perseguicao',
@@ -412,7 +412,7 @@ window.DBD.builds.push(
     quandoUsar: 'Mapas com muitas janelas (Instituto Crotus Prenn, Ormond) e assassinos sem poder de longo alcance.',
     assassinos: ['trapper', 'shape', 'unknown', 'ghoul'],
     alternativas: ['Bamboozle', 'CruelConfinement'],
-    revisadoEm: '10.3.0',
+    revisadoEm: '10.3.2',
   },
   {
     id: 'x-k-itens', papel: 'assassino', tipo: 'exotica', foco: 'itens',
@@ -426,7 +426,7 @@ window.DBD.builds.push(
     quandoUsar: 'Contra times cheios de itens (lanternas, kits, chaves).',
     assassinos: ['cannibal', 'lich', 'twins', 'darklord'],
     alternativas: ['OverwhelmingPresence', 'Lightborn'],
-    revisadoEm: '10.3.0',
+    revisadoEm: '10.3.2',
   },
   {
     id: 'x-k-totens', papel: 'assassino', tipo: 'exotica', foco: 'feiticos',
@@ -440,7 +440,7 @@ window.DBD.builds.push(
     quandoUsar: 'Contra times que usam Bênçãos ou purificam totens o tempo todo.',
     assassinos: ['hag', 'first', 'darklord', 'onryo'],
     alternativas: ['HexRetribution', 'Spies_From_The_Shadows'],
-    revisadoEm: '10.3.0',
+    revisadoEm: '10.3.2',
   },
   {
     id: 'x-k-exausto', papel: 'assassino', tipo: 'exotica', foco: 'exausto',
@@ -454,7 +454,7 @@ window.DBD.builds.push(
     quandoUsar: 'Contra times que fogem com Arrancada Explosiva, Agilidade e Duro na Queda.',
     assassinos: ['singularity', 'oni', 'legion', 'lich'],
     alternativas: ['BloodEcho', 'K28P03'],
-    revisadoEm: '10.3.0',
+    revisadoEm: '10.3.2',
   },
   {
     id: 'x-k-furtivo', papel: 'assassino', tipo: 'exotica', foco: 'furtivo',
@@ -468,7 +468,7 @@ window.DBD.builds.push(
     quandoUsar: 'Assassinos de emboscada (Espectro, Ghost Face, Pesadelo, O Vulto).',
     assassinos: ['wraith', 'ghostface', 'nightmare', 'shape', 'pig'],
     alternativas: ['Insidious', 'K43P02'],
-    revisadoEm: '10.3.0',
+    revisadoEm: '10.3.2',
   },
   {
     id: 'x-k-coroa', papel: 'assassino', tipo: 'exotica', foco: 'rastreamento',
@@ -482,7 +482,7 @@ window.DBD.builds.push(
     quandoUsar: 'Assassinos de mobilidade que cruzam o mapa (Flagelo, Demogorgon, Enfermeira).',
     assassinos: ['blight', 'demogorgon', 'nurse', 'dredge'],
     alternativas: ['K22P02', 'GeneratorOvercharge'],
-    revisadoEm: '10.3.0',
+    revisadoEm: '10.3.2',
   },
   {
     id: 'x-k-revanche', papel: 'assassino', tipo: 'exotica', foco: 'atordoar',
@@ -496,7 +496,7 @@ window.DBD.builds.push(
     quandoUsar: 'Contra times com lanternas, De Cabeça e builds de barricada.',
     assassinos: ['oni', 'slasher', 'trapper', 'wraith'],
     alternativas: ['K34P01', 'Enduring'],
-    revisadoEm: '10.3.0',
+    revisadoEm: '10.3.2',
   },
   {
     id: 'x-k-gritos', papel: 'assassino', tipo: 'exotica', foco: 'rastreamento',
@@ -510,7 +510,7 @@ window.DBD.builds.push(
     quandoUsar: 'Assassinos que derrubam rápido em sequência (Caçadora, Mercenário, Legião).',
     assassinos: ['huntress', 'deathslinger', 'legion', 'ghoul'],
     alternativas: ['Stridor', 'ThrillingTremors'],
-    revisadoEm: '10.3.0',
+    revisadoEm: '10.3.2',
   },
   {
     id: 'x-k-detonador', papel: 'assassino', tipo: 'exotica', foco: 'slowdown',
@@ -524,7 +524,7 @@ window.DBD.builds.push(
     quandoUsar: 'Assassinos de derrubada rápida (Espectro, Oni, Caçadora).',
     assassinos: ['wraith', 'oni', 'huntress', 'nemesis'],
     alternativas: ['K22P02', 'GeneratorOvercharge'],
-    revisadoEm: '10.3.0',
+    revisadoEm: '10.3.2',
   },
   {
     id: 'x-k-poupar', papel: 'assassino', tipo: 'exotica', foco: 'obsessao',
@@ -538,6 +538,6 @@ window.DBD.builds.push(
     quandoUsar: 'Assassinos de corpo a corpo e quando você quer treinar o controle da partida.',
     assassinos: ['shape', 'trapper', 'wraith', 'pig'],
     alternativas: ['K31P01', 'Deerstalker'],
-    revisadoEm: '10.3.0',
+    revisadoEm: '10.3.2',
   },
 );

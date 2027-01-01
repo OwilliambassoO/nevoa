@@ -29,7 +29,7 @@ window.DBD.builds = [
     dificuldade: 1,
     quandoUsar: 'Build padrão quando você não sabe o que vai enfrentar.',
     alternativas: ['Kindred', 'Spine_Chill'],
-    revisadoEm: '10.3.0',
+    revisadoEm: '10.3.2',
   },
   {
     id: 's-solo', papel: 'sobrevivente', tipo: 'equilibrada', foco: 'solo',
@@ -42,7 +42,7 @@ window.DBD.builds = [
     dificuldade: 1,
     quandoUsar: 'Partidas solo, sem comunicação com o time.',
     alternativas: ['S33P02', 'S36P01'],
-    revisadoEm: '10.3.0',
+    revisadoEm: '10.3.2',
   },
   {
     id: 's-iniciante', papel: 'sobrevivente', tipo: 'equilibrada', foco: 'iniciante',
@@ -55,7 +55,7 @@ window.DBD.builds = [
     dificuldade: 1,
     quandoUsar: 'Personagem novo ou conta nova, enquanto ainda não tem os perks de outros personagens.',
     alternativas: ['Self_Care', 'Prove_Thyself'],
-    revisadoEm: '10.3.0',
+    revisadoEm: '10.3.2',
   },
   {
     id: 's-geradores', papel: 'sobrevivente', tipo: 'focada', foco: 'geradores',
@@ -68,7 +68,7 @@ window.DBD.builds = [
     dificuldade: 3,
     quandoUsar: 'Quando você é o "gen jockey" do time e confia nos seus Testes de Perícia.',
     alternativas: ['Prove_Thyself', 'StakeOut'],
-    revisadoEm: '10.3.0',
+    revisadoEm: '10.3.2',
   },
   {
     id: 's-perseguicao', papel: 'sobrevivente', tipo: 'focada', foco: 'perseguicao',
@@ -81,7 +81,7 @@ window.DBD.builds = [
     dificuldade: 2,
     quandoUsar: 'Quando você quer ser o alvo das perseguições e ganhar tempo para o time.',
     alternativas: ['DeadHard', 'S29P01', 'S36P01'],
-    revisadoEm: '10.3.0',
+    revisadoEm: '10.3.2',
   },
   {
     id: 's-furtividade', papel: 'sobrevivente', tipo: 'focada', foco: 'furtividade',
@@ -94,7 +94,7 @@ window.DBD.builds = [
     dificuldade: 2,
     quandoUsar: 'Contra assassinos que dependem de auras ou quando você quer jogar pelo objetivo sem ser visto.',
     alternativas: ['Calm_Spirit', 'Lightweight'],
-    revisadoEm: '10.3.0',
+    revisadoEm: '10.3.2',
   },
   {
     id: 's-resgate', papel: 'sobrevivente', tipo: 'focada', foco: 'resgate',
@@ -107,7 +107,7 @@ window.DBD.builds = [
     dificuldade: 1,
     quandoUsar: 'Quando você joga de suporte ou suspeita que o assassino vai acampar o gancho.',
     alternativas: ['Deliverance', 'S37P02'],
-    revisadoEm: '10.3.0',
+    revisadoEm: '10.3.2',
   },
   {
     id: 's-antitunnel', papel: 'sobrevivente', tipo: 'focada', foco: 'antitunnel',
@@ -120,7 +120,7 @@ window.DBD.builds = [
     dificuldade: 2,
     quandoUsar: 'Quando você está sofrendo tunnel com frequência.',
     alternativas: ['DeadHard', 'BorrowedTime'],
-    revisadoEm: '10.3.0',
+    revisadoEm: '10.3.2',
   },
 
   // ───────────────────────── ASSASSINOS ─────────────────────────
@@ -136,7 +136,7 @@ window.DBD.builds = [
     quandoUsar: 'Build padrão para quase todo assassino.',
     assassinos: ['blight', 'nurse', 'artist', 'wraith', 'knight'],
     alternativas: ['K25P01', 'pop_goes_the_weasel'],
-    revisadoEm: '10.3.0',
+    revisadoEm: '10.3.2',
   },
   {
     id: 'k-iniciante', papel: 'assassino', tipo: 'equilibrada', foco: 'iniciante',
@@ -150,7 +150,7 @@ window.DBD.builds = [
     quandoUsar: 'Primeiras partidas de assassino ou personagem com poucos perks.',
     assassinos: ['trapper', 'wraith', 'huntress', 'cannibal'],
     alternativas: ['Brutal_Strength', 'Thanatophobia'],
-    revisadoEm: '10.3.0',
+    revisadoEm: '10.3.2',
   },
   {
     id: 'k-slowdown', papel: 'assassino', tipo: 'focada', foco: 'slowdown',
@@ -164,7 +164,7 @@ window.DBD.builds = [
     quandoUsar: 'Com assassinos fortes em perseguição longa, ou contra times que fazem geradores rápido demais.',
     assassinos: ['blight', 'spirit', 'nurse', 'singularity', 'houndmaster'],
     alternativas: ['pop_goes_the_weasel', 'K24P03'],
-    revisadoEm: '10.3.0',
+    revisadoEm: '10.3.2',
   },
   {
     id: 'k-perseguicao', papel: 'assassino', tipo: 'focada', foco: 'perseguicao',
@@ -178,7 +178,7 @@ window.DBD.builds = [
     quandoUsar: 'Com assassinos sem poder de alcance ou mobilidade (Caçador, Espectro, O Vulto) ou em mapas cheios de barricadas.',
     assassinos: ['trapper', 'wraith', 'shape', 'pig', 'hillbilly'],
     alternativas: ['FireUp', 'Unnerving_Presence'],
-    revisadoEm: '10.3.0',
+    revisadoEm: '10.3.2',
   },
   {
     id: 'k-rastreamento', papel: 'assassino', tipo: 'focada', foco: 'rastreamento',
@@ -192,7 +192,7 @@ window.DBD.builds = [
     quandoUsar: 'Com assassinos móveis (Enfermeira, Espírito, Flagelo) que transformam informação em abate rápido.',
     assassinos: ['nurse', 'blight', 'spirit', 'hillbilly', 'demogorgon'],
     alternativas: ['Bitter_Murmur', 'Whispers'],
-    revisadoEm: '10.3.0',
+    revisadoEm: '10.3.2',
   },
   {
     id: 'k-feiticos', papel: 'assassino', tipo: 'focada', foco: 'feiticos',
@@ -206,7 +206,7 @@ window.DBD.builds = [
     quandoUsar: 'Partidas casuais, mapas fechados (internos) ou para variar.',
     assassinos: ['hag', 'huntress', 'deathslinger', 'onryo'],
     alternativas: ['K26P03', 'K30P02'],
-    revisadoEm: '10.3.0',
+    revisadoEm: '10.3.2',
   },
   {
     id: 'k-fimdejogo', papel: 'assassino', tipo: 'focada', foco: 'fimdejogo',
@@ -220,7 +220,7 @@ window.DBD.builds = [
     quandoUsar: 'Para se divertir, ou com assassinos fortes em pressão final.',
     assassinos: ['shape', 'nightmare', 'ghostface', 'wraith'],
     alternativas: ['Bitter_Murmur', 'K30P01'],
-    revisadoEm: '10.3.0',
+    revisadoEm: '10.3.2',
   },
   {
     id: 'k-desgaste', papel: 'assassino', tipo: 'focada', foco: 'desgaste',
@@ -234,6 +234,6 @@ window.DBD.builds = [
     quandoUsar: 'Com assassinos de dano em área ou que aplicam ferimentos rapidamente.',
     assassinos: ['plague', 'legion', 'clown', 'nemesis', 'artist'],
     alternativas: ['Unnerving_Presence', 'K26P01'],
-    revisadoEm: '10.3.0',
+    revisadoEm: '10.3.2',
   },
 ];

@@ -43,7 +43,7 @@
 
   // de quem são os perks (com retrato, no caso de assassinos)
   function donos(b) {
-    const nomes = b.perks.map(id => perk(id).personagem).filter((v, i, a) => v !== 'Geral' && a.indexOf(v) === i);
+    const nomes = b.perks.map(id => perk(id).personagem).filter((v, i, a) => v !== 'Geral' && v !== '?' && a.indexOf(v) === i);
     if (!nomes.length) return 'Perks gerais';
     return 'Perks de ' + nomes.map(n => {
       const k = b.papel === 'assassino' && slugAssassino(n);
