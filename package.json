@@ -1,6 +1,6 @@
 {
   "name": "nevoa",
-  "version": "0.3.0-beta",
+  "version": "0.3.1-beta",
   "description": "Builds e histórico de partidas de Dead by Daylight",
   "main": "main/main.js",
   "scripts": {

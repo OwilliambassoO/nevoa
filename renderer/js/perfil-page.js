@@ -88,9 +88,9 @@
           ${p.personagem && slugAssassino(p.personagem) ? retrato(slugAssassino(p.personagem)) : `<span class="papel-ico" title="${papel}">${p.papel === 'assassino' ? ICONS.killer : ICONS.surv}</span>`}
           <span class="partida-info">
             <span class="partida-top"><b>${papel}${p.personagem ? ` · ${esc(p.personagem)}` : ''}</b>
-              ${p.aberta ? '<span class="res andamento">em andamento</span>' : `<span class="res ${bom === true ? 'bom' : bom === false ? 'ruim' : ''}">${esc(p.resultado || '')}</span>`}
+              ${p.impossivel ? '<span class="tag" title="Os números são altos demais para uma partida: o Névoa recebeu uma leitura incompleta da Steam. Não entra no estilo nem nas médias.">leitura incorreta</span>' : p.aberta ? '<span class="res andamento">em andamento</span>' : `<span class="res ${bom === true ? 'bom' : bom === false ? 'ruim' : ''}">${esc(p.resultado || '')}</span>`}
               ${p.agregada ? '<span class="tag" title="Mudou enquanto o Névoa estava fechado: pode somar mais de uma partida">várias partidas</span>' : ''}</span>
-            <span class="partida-dest">${p.destaques.length ? p.destaques.map(esc).join(' · ') : 'sem destaques'}</span>
+            <span class="partida-dest">${p.impossivel ? 'Fora do estilo de jogo. Você pode excluir esta partida.' : p.destaques.length ? p.destaques.map(esc).join(' · ') : 'sem destaques'}</span>
           </span>
           <span class="partida-quando">${quando(p.quando)}</span>
         </button>

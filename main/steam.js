@@ -13,20 +13,23 @@ const APP_ID = 381210;
 const BASE_ID64 = 76561197960265728n;   // SteamID64 = BASE + id da conta
 
 // ───────── formato binário KeyValues da Steam ─────────
+// A Steam pode estar no meio da gravação: arquivo vazio ou cortado é erro, nunca "sem contadores".
+// (Uma leitura vazia aceita como válida fazia a seguinte contar o total da conta como uma partida.)
 function lerKV(buf) {
   let i = 0;
   function obj() {
     const o = {};
     for (;;) {
-      if (i >= buf.length) return o;
+      if (i >= buf.length) throw new Error('KeyValues: arquivo incompleto');
       const t = buf[i++];
       if (t === 8 || t === 11) return o;
       const fim = buf.indexOf(0, i);
+      if (fim < 0) throw new Error('KeyValues: arquivo incompleto');
       const k = buf.toString('utf8', i, fim); i = fim + 1;
       let v;
       switch (t) {
         case 0: v = obj(); break;
-        case 1: { const z = buf.indexOf(0, i); v = buf.toString('utf8', i, z); i = z + 1; break; }
+        case 1: { const z = buf.indexOf(0, i); if (z < 0) throw new Error('KeyValues: arquivo incompleto'); v = buf.toString('utf8', i, z); i = z + 1; break; }
         case 2: v = buf.readInt32LE(i); i += 4; break;
         case 3: v = buf.readFloatLE(i); i += 4; break;
         case 7: v = String(buf.readBigUInt64LE(i)); i += 8; break;
@@ -136,22 +139,28 @@ function lerValores(conta) {
     if (!s || !e || typeof e !== 'object' || typeof e.data !== 'number') continue;
     v[s.nome] = s.float ? Math.round(int2float(e.data) * 100) / 100 : e.data;
   }
+  if (!Object.keys(v).length) throw new Error('A Steam ainda não gravou estatísticas do Dead by Daylight nesta conta.');
   return v;
 }
 
 // ───────── observador: confere o arquivo a cada poucos segundos ─────────
+const MAX_TENTATIVAS = 6;   // × 5 s
 class SteamWatcher extends EventEmitter {
   constructor(intervalMs = 5000) {
     super();
     this.intervalMs = intervalMs;
     this.conta = null;
     this.visto = 0;
+    this.falhas = 0;
     this.timer = null;
   }
   usarConta(conta) {
     this.conta = conta;
     this.visto = 0;
+    this.falhas = 0;
   }
+  // lê de novo na próxima conferência, mesmo que a data do arquivo não mude
+  reler() { this.visto = 0; }
   // force: relê mesmo sem mudança de data (botão "Atualizar agora")
   verificar(force = false) {
     if (!this.conta) return null;
@@ -162,9 +171,15 @@ class SteamWatcher extends EventEmitter {
     try {
       const valores = lerValores(this.conta);
       const ev = { valores, mtime };
+      this.falhas = 0;
       this.emit('valores', ev);
       return ev;
-    } catch (e) { this.emit('erro', e); return null; }
+    } catch (e) {
+      // pode ser a Steam gravando agora: tenta de novo e só avisa se continuar falhando
+      this.reler();
+      if (++this.falhas === MAX_TENTATIVAS || force) this.emit('erro', e);
+      return null;
+    }
   }
   start() {
     if (this.timer) return;
@@ -173,4 +188,4 @@ class SteamWatcher extends EventEmitter {
   stop() { clearInterval(this.timer); this.timer = null; }
 }
 
-module.exports = { lerKV, pastasSteam, contas, esquema, lerValores, SteamWatcher };
+module.exports = { lerKV, pastasSteam, contas, esquema, lerValores, SteamWatcher, MAX_TENTATIVAS };
