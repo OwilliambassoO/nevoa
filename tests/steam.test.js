@@ -51,3 +51,30 @@ test('acha a conta e lê os contadores', t => {
 test('formato desconhecido gera erro em vez de dados errados', () => {
   assert.throws(() => steam.lerKV(Buffer.from([99, 97, 0])), /desconhecido/);
 });
+
+test('arquivo vazio ou cortado é erro, em qualquer ponto do corte', t => {
+  const dir = steamFalsa(t);
+  const bytes = fs.readFileSync(path.join(dir, 'appcache/stats/UserGameStats_42_381210.bin'));
+  for (let n = 0; n < bytes.length; n++) assert.throws(() => steam.lerKV(bytes.subarray(0, n)), undefined, `corte em ${n}`);
+  assert.ok(steam.lerKV(bytes).cache);
+});
+
+test('leitura no meio da gravação é repetida sem avisar nem entregar dados', t => {
+  const dir = steamFalsa(t);
+  const arquivo = path.join(dir, 'appcache/stats/UserGameStats_42_381210.bin');
+  const bytes = fs.readFileSync(arquivo);
+  const w = new steam.SteamWatcher();
+  w.usarConta(steam.contas()[0]);
+  const lidos = [], erros = [];
+  w.on('valores', e => lidos.push(e.valores)); w.on('erro', e => erros.push(e));
+  const data = new Date();
+  fs.writeFileSync(arquivo, ''); fs.utimesSync(arquivo, data, data);
+  assert.equal(w.verificar(), null);
+  assert.deepEqual([lidos.length, erros.length], [0, 0]);
+  fs.writeFileSync(arquivo, bytes); fs.utimesSync(arquivo, data, data);   // mesma data: ainda assim relê
+  w.verificar();
+  assert.deepEqual(lidos, [{ DBD_Escape: 7, DBD_GeneratorPct_float: 12.5 }]);
+  fs.writeFileSync(arquivo, '');
+  for (let i = 0; i < steam.MAX_TENTATIVAS + 3; i++) w.verificar();
+  assert.equal(erros.length, 1, 'avisa uma vez só se continuar falhando');
+});

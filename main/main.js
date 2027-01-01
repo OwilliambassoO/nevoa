@@ -31,6 +31,7 @@ const estado = {
   versaoDados: 0,          // muda sempre que partidas/estatísticas mudam (a interface recarrega)
 };
 let saindo = false;
+let incompleta = { mtime: 0, vezes: 0 };   // leituras seguidas do mesmo arquivo com contadores faltando
 let primeiraLeitura = false;   // a 1ª leitura ao abrir pode juntar várias partidas jogadas com o Névoa fechado
 
 // ───────── estado → interface ─────────
@@ -83,12 +84,20 @@ function prepararSteam() {
 function registrar({ valores, mtime }) {
   const conta = watcher.conta;
   if (!conta || !store.perfil) return { novas: 0 };
+  const salvo = store.steam();
+  if (salvo && salvo.conta === conta.id && mtime !== salvo.mtime && analise.faltando(salvo.valores, valores).length) {
+    // leitura incompleta: não registra nada e tenta de novo na próxima conferência
+    incompleta = { mtime, vezes: incompleta.mtime === mtime ? incompleta.vezes + 1 : 1 };
+    if (incompleta.vezes < steam.MAX_TENTATIVAS) { watcher.reler(); return { novas: 0, incompleta: true }; }
+    // continua faltando com o arquivo parado: segue, mantendo o último valor conhecido dos que sumiram
+    valores = { ...salvo.valores, ...valores };
+  }
   let agregada = primeiraLeitura;       // mudou enquanto o Névoa estava fechado: pode ser mais de uma partida
   primeiraLeitura = false;
   estado.steam.arquivoEm = new Date(mtime).toISOString();
-  const salvo = store.steam();
-  if (!salvo || salvo.conta !== conta.id) {
-    // primeira vez: só guarda a linha de base
+  if (estado.steam.msg) { estado.steam.msg = ''; broadcast(); }   // a leitura voltou ao normal
+  if (!salvo || salvo.conta !== conta.id || !Object.keys(salvo.valores).length) {
+    // primeira vez (ou base vazia de uma leitura ruim antiga): só guarda a linha de base
     const desde = new Date().toISOString();
     store.salvarSteam({ conta: conta.id, mtime, valores, desde });
     estado.steam.desde = desde;

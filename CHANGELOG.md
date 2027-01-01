@@ -8,6 +8,7 @@
 - Segurança: as descrições da API passam por um filtro de HTML, a janela só navega nas páginas do app, links externos só abrem em https e o corretor ortográfico (que baixava dicionários) foi desligado.
 - Dados do jogo na **v10.3.2**: nenhum dos 327 perks mudou de nome ou descrição desde a v10.3.0 (fonte: dbd.tricky.lol), então as 55 builds foram marcadas como revisadas nela.
 - Correção: a API passou a devolver 9 assassinos sem nome, e as builds mostravam "Perks de null". O app agora mantém o nome já conhecido do personagem, inclusive em caches já gravados.
+- Correção: se o Névoa lesse o arquivo no meio da gravação da Steam, a leitura seguinte registrava o total da conta como uma única partida. Leituras vazias, cortadas ou com contadores faltando agora são repetidas. Partidas já gravadas com esse erro aparecem como "leitura incorreta" e ficam fora do estilo e das médias.
 - Testes automáticos (`npm test`), licença MIT, NOTICE e README para usuários.
 
 ## 2026-11-29 — v0.2.4

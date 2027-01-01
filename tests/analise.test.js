@@ -48,3 +48,17 @@ test('o estilo só aparece com partidas suficientes e fechadas', () => {
   assert.equal(r.pronto, true);
   assert.equal(r.forte, 'objetivo');
 });
+
+test('percebe contadores que sumiram da leitura', () => {
+  assert.deepEqual(a.faltando({ DBD_Escape: 7, DBD_SkillCheckSuccess: 9 }, { DBD_Escape: 7 }), ['DBD_SkillCheckSuccess']);
+  assert.deepEqual(a.faltando({ DBD_Escape: 7 }, { DBD_Escape: 8, DBD_SkillCheckSuccess: 1 }), []);
+});
+
+test('partida com o total da conta fica fora do estilo e das médias', () => {
+  const normal = i => ({ ...a.novaPartida({ DBD_GeneratorPct_float: 2, DBD_SkillCheckSuccess: 10 }, T0 + i * 60 * MIN), aberta: false });
+  const errada = { ...a.novaPartida({ DBD_Escape: 626, DBD_GeneratorPct_float: 2958, DBD_UnhookOrHeal: 2222 }, T0), aberta: false };
+  const boas = [1, 2, 3].map(normal);
+  assert.equal(a.impossivel(errada), true);
+  assert.ok(boas.every(p => !a.impossivel(p)));
+  assert.deepEqual(a.estilo([errada, ...boas]), a.estilo(boas));
+});

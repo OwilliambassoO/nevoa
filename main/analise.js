@@ -115,6 +115,16 @@ function diferenca(antes, depois) {
   return d;
 }
 
+// contadores que existiam e sumiram: eles nunca somem de verdade, então a leitura veio incompleta
+function faltando(antes, depois) { return Object.keys(antes).filter(k => !(k in depois)); }
+
+// Valores que nenhuma partida alcança (com folga, inclusive para modos com mais jogadores).
+// Passou disso, a "partida" é o total da conta gravado por engano: não entra no estilo nem nas médias.
+const IMPOSSIVEL = { DBD_Escape: 5, DBD_GeneratorPct_float: 30, DBD_UnhookOrHeal: 100, DBD_SkillCheckSuccess: 1000, DBD_SacrificedCampers: 20, DBD_KilledCampers: 20 };
+function impossivel(p) { return !p.agregada && Object.entries(IMPOSSIVEL).some(([k, max]) => (p.delta[k] || 0) > max); }
+// partidas que servem para estilo e médias
+function valida(p) { return !p.agregada && !p.aberta && !impossivel(p); }
+
 // devolve null quando só mudou progresso da conta (teia de sangue etc.)
 function montarPartida(delta, quando, agregada) {
   const jogo = Object.keys(delta).filter(k => !PROGRESSO.test(k));
@@ -201,6 +211,7 @@ function destaques(p) {
 function vistaPartidas(partidas, conquistas) {
   return partidas.slice().sort((a, b) => b.quando.localeCompare(a.quando)).map(p => ({
     ...p,
+    impossivel: impossivel(p),
     nTrechos: trechosDe(p).length,
     destaques: destaques(p),
     detalhes: Object.entries(p.delta).filter(([k]) => !PROGRESSO.test(k))
@@ -210,7 +221,7 @@ function vistaPartidas(partidas, conquistas) {
 }
 
 function mediaPorPartida(partidas, nome) {
-  const ps = partidas.filter(p => !p.agregada && !p.aberta && p.papel === papelDoContador(nome));
+  const ps = partidas.filter(p => valida(p) && p.papel === papelDoContador(nome));
   if (!ps.length) return null;
   return ps.reduce((s, p) => s + (p.delta[nome] || 0), 0) / ps.length;
 }
@@ -219,7 +230,7 @@ const MIN_PARTIDAS_ESTILO = 3;
 function estilo(partidas) {
   const out = {};
   for (const papel of ['sobrevivente', 'assassino']) {
-    const ps = partidas.filter(p => !p.agregada && !p.aberta && p.papel === papel);
+    const ps = partidas.filter(p => valida(p) && p.papel === papel);
     const r = { papel, partidas: ps.length, minimo: MIN_PARTIDAS_ESTILO, pronto: ps.length >= MIN_PARTIDAS_ESTILO };
     if (ps.length) {
       const media = k => ps.reduce((s, p) => s + (p.delta[k] || 0), 0) / ps.length;
@@ -290,4 +301,4 @@ function estatisticas(valores, conquistas, partidas) {
   return grupos;
 }
 
-module.exports = { diferenca, montarPartida, temFim, temJogo, novaPartida, adicionarTrecho, juntarPartidas, separarUltimo, vistaPartidas, estilo, estatisticas, papelDoContador, PROGRESSO };
+module.exports = { diferenca, faltando, impossivel, montarPartida, temFim, temJogo, novaPartida, adicionarTrecho, juntarPartidas, separarUltimo, vistaPartidas, estilo, estatisticas, papelDoContador, PROGRESSO };
