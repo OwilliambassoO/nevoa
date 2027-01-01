@@ -1,0 +1,9 @@
+node_modules/
+dist/
+tools/cache/
+__pycache__/
+
+# Arte do jogo: NÃO publicar (direitos da Behaviour e de terceiros).
+# Cada pessoa coloca as suas na pasta de dados do app (docs/GUIA-DE-IMAGENS.md).
+renderer/assets/
+imagens/

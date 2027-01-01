@@ -1,0 +1,51 @@
+{
+  "name": "nevoa",
+  "version": "0.3.0-beta",
+  "description": "Builds e histórico de partidas de Dead by Daylight",
+  "main": "main/main.js",
+  "scripts": {
+    "start": "electron .",
+    "perks": "node main/perks.js",
+    "dist:linux": "electron-builder --linux AppImage --publish never",
+    "dist:win": "electron-builder --win zip --publish never",
+    "test": "node --test \"tests/*.test.js\""
+  },
+  "devDependencies": {
+    "electron": "^45.5.0",
+    "electron-builder": "^26.18.0",
+    "@fontsource/cinzel": "^5.3.0",
+    "@fontsource/inter": "^5.3.0"
+  },
+  "productName": "Névoa",
+  "author": "William Basso",
+  "license": "MIT",
+  "private": true,
+  "build": {
+    "appId": "com.nevoa.dbd",
+    "productName": "Névoa",
+    "artifactName": "Nevoa-${version}-${os}-${arch}.${ext}",
+    "files": [
+      "main/**",
+      "renderer/**",
+      "build/icon.png",
+      "package.json",
+      "LICENSE",
+      "NOTICE"
+    ],
+    "linux": {
+      "target": "AppImage",
+      "icon": "build/icon.png",
+      "category": "Game",
+      "syncDesktopName": true,
+      "executableName": "nevoa"
+    },
+    "win": {
+      "target": "zip",
+      "icon": "build/icon.png"
+    }
+  },
+  "desktopName": "nevoa.desktop",
+  "engines": {
+    "node": ">=22"
+  }
+}

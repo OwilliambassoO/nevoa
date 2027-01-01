@@ -1,0 +1,34 @@
+Névoa
+Copyright (c) 2026 William Basso. Código sob licença MIT (ver LICENSE).
+
+================================================================================
+Projeto de fã, não oficial
+================================================================================
+
+O Névoa não é afiliado, patrocinado nem aprovado pela Behaviour Interactive, pela
+Valve ou por qualquer detentor de marcas licenciadas presentes no jogo.
+
+Dead by Daylight, os nomes de personagens, perks e demais elementos do jogo
+pertencem à Behaviour Interactive e aos respectivos titulares. Steam é marca da
+Valve Corporation. Os nomes aparecem aqui só para identificar o conteúdo do jogo,
+e a licença MIT deste projeto NÃO se aplica a eles.
+
+Este repositório e os pacotes não incluem ícones, retratos nem descrições de
+perks do jogo:
+- as descrições são baixadas por cada instalação da API dbd.tricky.lol;
+- as imagens são opcionais e colocadas pelo próprio usuário, no computador dele
+  (docs/GUIA-DE-IMAGENS.md).
+
+Se você é titular de algum direito e quer que algo seja removido, abra uma issue.
+
+================================================================================
+Componentes de terceiros
+================================================================================
+
+- Electron .................. MIT (e licenças do Chromium; ver os arquivos
+                              LICENSE.electron.txt e LICENSES.chromium.html no pacote)
+- electron-builder .......... MIT (só para gerar os pacotes)
+- Fonte Cinzel .............. SIL Open Font License 1.1 (renderer/fonts/LICENSE-Cinzel.txt)
+- Fonte Inter ............... SIL Open Font License 1.1 (renderer/fonts/LICENSE-Inter.txt)
+
+Dados de perks: dbd.tricky.lol, serviço independente, sem vínculo com este projeto.
