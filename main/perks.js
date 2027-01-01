@@ -72,7 +72,7 @@ async function fetchPerks() {
       nome: p.name,
       nomeEn: (en[id] && en[id].name) || p.name,
       papel: p.role === 'survivor' ? 'sobrevivente' : 'assassino',
-      personagem: c ? c.name : 'Geral',
+      personagem: p.character == null ? 'Geral' : (c && c.name) || null,   // null: a API não informou (ver completarPersonagens)
       descricao: limparHtml(render(p.description || '', p.tunables || {})),
       categorias: p.categories || [],
       icone: (p.image || '').split('/').pop(),
@@ -84,6 +84,15 @@ async function fetchPerks() {
     total: Object.keys(perks).length,
   };
   return { meta, perks };
+}
+
+// Às vezes a API devolve personagens sem nome (aconteceu com 9 assassinos na v10.3.2).
+// Nesses casos vale o nome já conhecido para o mesmo perk; sem ele, '?'.
+function completarPersonagens(perks, conhecidos) {
+  for (const [id, p] of Object.entries(perks)) {
+    if (!p.personagem) p.personagem = (conhecidos && conhecidos[id] && conhecidos[id].personagem) || '?';
+  }
+  return perks;
 }
 
 // O arquivo do projeto leva só nomes e identificação: as descrições são texto do jogo e cada
@@ -119,7 +128,9 @@ async function loadForApp(userDataDir, bundledFile) {
       console.warn('[perks] sem atualização:', e.message);
     }
   }
-  if (!data) data = parseJs(fs.readFileSync(bundledFile, 'utf8'));
+  const embutido = parseJs(fs.readFileSync(bundledFile, 'utf8'));
+  if (!data) data = embutido;
+  completarPersonagens(data.perks, embutido.perks);
   // o cache pode ter sido gravado por uma versão anterior, sem o filtro
   for (const p of Object.values(data.perks)) if (p.descricao) p.descricao = limparHtml(p.descricao);
   return data;
@@ -138,6 +149,8 @@ async function cli() {
     : fs.existsSync(bundled) ? parseJs(fs.readFileSync(bundled, 'utf8')) : null;
   console.log('Baixando dados da API dbd.tricky.lol...');
   const data = await fetchPerks();
+  const semNome = Object.keys(data.perks).filter(k => !data.perks[k].personagem);
+  completarPersonagens(data.perks, old && old.perks);
 
   const L = [`# Relatório de atualização — ${new Date().toISOString().slice(0, 10)}`, `Versão dos dados (jogo): **${data.meta.versao}**`, ''];
   let changed = [];
@@ -167,6 +180,7 @@ async function cli() {
     L.push(`## Builds — perks inexistentes (${missing.length})`, ...(missing.length ? missing.map(i => `- \`${i}\``) : ['- nenhum']), '');
     L.push(`## Builds — perks usados que foram alterados (${affected.length})`, ...(affected.length ? affected.map(i => `- \`${i}\` — ${data.perks[i].nome}`) : ['- nenhum']), '');
   }
+  L.push(`## Personagem ausente na API (${semNome.length})`, ...(semNome.length ? semNome.map(k => `- \`${k}\` — ${data.perks[k].nome}: ${data.perks[k].personagem === '?' ? 'desconhecido, preencher à mão' : `mantido "${data.perks[k].personagem}"`}`) : ['- nenhum']), '');
   const icones = imagens.indice(imagens.pastaDados(), 'perks');
   const semIcone = Object.values(data.perks).filter(p => !icones.has(p.icone.toLowerCase()));
   L.push(`## Perks sem ícone (${semIcone.length})`, ...(semIcone.length ? semIcone.map(p => `- ${p.nome} (${p.nomeEn}) — ${p.icone}`) : ['- nenhum']), '');
@@ -178,5 +192,5 @@ async function cli() {
   console.log(report);
 }
 
-module.exports = { fetchPerks, loadForApp, parseJs, toJs, limparHtml };
+module.exports = { fetchPerks, loadForApp, parseJs, toJs, limparHtml, completarPersonagens };
 if (require.main === module) cli().catch(e => { console.error(e); process.exit(1); });
