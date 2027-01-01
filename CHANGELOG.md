@@ -1,14 +1,16 @@
 # Changelog
 
+## 2027-01-01 — v0.3.1-beta
+- Dados do jogo na **v10.3.2**: nenhum dos 327 perks mudou de nome ou descrição desde a v10.3.0 (fonte: dbd.tricky.lol), então as 55 builds foram marcadas como revisadas nela.
+- Correção: a API passou a devolver 9 assassinos sem nome, e as builds mostravam "Perks de null". O app agora mantém o nome já conhecido do personagem, inclusive em caches já gravados.
+- Correção: se o Névoa lesse o arquivo no meio da gravação da Steam, a leitura seguinte registrava o total da conta como uma única partida. Leituras vazias, cortadas ou com contadores faltando agora são repetidas. Partidas já gravadas com esse erro aparecem como "leitura incorreta" e ficam fora do estilo e das médias.
+
 ## 2027-01-01 — v0.3.0-beta (primeira versão pública)
 - **As imagens do jogo saíram do projeto e dos pacotes.** O Névoa lê ícones e retratos da pasta de dados do usuário (`imagens/perks` e `imagens/assassinos`, em .webp, .png ou .jpg); sem imagem, mostra as iniciais. Passo a passo em `docs/GUIA-DE-IMAGENS.md`.
 - `tools/importar_icones.py` e `tools/importar_retratos.py` gravam nessa pasta e funcionam no Windows; o ImageMagick virou opcional.
 - **As descrições dos perks também saíram do projeto**: cada instalação baixa as suas de dbd.tricky.lol na primeira abertura. Sem internet, o app abre com os nomes.
 - Sem retrato, o filtro de assassinos mostra o nome em vez das iniciais, que se repetiam.
 - Segurança: as descrições da API passam por um filtro de HTML, a janela só navega nas páginas do app, links externos só abrem em https e o corretor ortográfico (que baixava dicionários) foi desligado.
-- Dados do jogo na **v10.3.2**: nenhum dos 327 perks mudou de nome ou descrição desde a v10.3.0 (fonte: dbd.tricky.lol), então as 55 builds foram marcadas como revisadas nela.
-- Correção: a API passou a devolver 9 assassinos sem nome, e as builds mostravam "Perks de null". O app agora mantém o nome já conhecido do personagem, inclusive em caches já gravados.
-- Correção: se o Névoa lesse o arquivo no meio da gravação da Steam, a leitura seguinte registrava o total da conta como uma única partida. Leituras vazias, cortadas ou com contadores faltando agora são repetidas. Partidas já gravadas com esse erro aparecem como "leitura incorreta" e ficam fora do estilo e das médias.
 - Testes automáticos (`npm test`), licença MIT, NOTICE e README para usuários.
 
 ## 2026-11-29 — v0.2.4
